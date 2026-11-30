@@ -4,82 +4,171 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mi Tienda — Gestión de Productos</title>
+  <link rel="icon" type="image/png" href="../image/Logo_tech.jpg">
+  <title>Mi Tienda — Inicio</title>
 
-  <!-- Fuente moderna -->
+  <!-- Fuentes modernas -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="inicio.css" />
 </head>
 
 <body>
   <!-- ===== BARRA DE NAVEGACIÓN (NAVBAR) ===== -->
   <header class="navbar">
     <div class="contenedor nav-contenido">
-      <a href="index.html" class="logo"> Mi<strong>Tienda</strong></a>
-      <nav class="nav-links">
-        <a href="index.html">Inicio</a>
-        <a href="#productos">Productos</a>
+      <img src="../image/Logo_tech.jpg" alt="Logo_tech">
+      <a href="index.html" class="logo">Mi<strong>Tienda</strong></a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="index.html" class="activo">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="resenas.html">Reseñas</a>
         <a href="contacto.html">Contacto</a>
       </nav>
     </div>
   </header>
 
-  <!-- ===== CONTENIDO PRINCIPAL ===== -->
-  <main class="contenedor" id="inicio">
-    <div class="encabezado-principal">
-      <h1>Sistema de Gestión de Productos</h1>
-      <p>Panel de control conectado a MySQL y Express</p>
-    </div>
+  <!-- ===== CONTENIDO PRINCIPAL: INICIO ===== -->
+  <main class="inicio" id="inicio">
 
-    <div class="panel-tienda">
-      <!-- SECCIÓN 1: Formulario de Registro -->
-      <section class="tarjeta" id="registro">
-        <h2 id="tituloFormulario">Registrar Producto</h2>
-
-        <form id="formularioProducto">
-          <!-- Campo oculto para almacenar el ID en caso de edición -->
-          <input type="hidden" id="productoId" value="" />
-
-          <div class="campo">
-            <label for="nombre">Nombre del producto:</label>
-            <input type="text" id="nombre" placeholder="Ej: Camiseta básica" required />
+    <!-- Portada -->
+    <section class="hero">
+      <div class="contenedor hero-contenido">
+        <div class="hero-texto">
+          <span class="hero-etiqueta">
+            <span class="punto"></span> Stock verificado · Envíos rápidos
+          </span>
+          <h1>Equipos y piezas <span class="texto-degradado">tech</span> listos para rendir</h1>
+          <p>
+            Soluciones en componentes internos, periféricos ergonómicos, unidades SSD/NVMe y monitores
+            de alta tasa de refresco para programación, estudio intensivo y setups competitivos.
+          </p>
+          <div class="hero-botones">
+            <a href="productos.html" class="btn-hero btn-hero-principal">Explorar catálogo</a>
+            <a href="contacto.html" class="btn-hero btn-hero-secundario">Asesoría directa</a>
           </div>
-
-          <div class="campo">
-            <label for="precio">Precio ($):</label>
-            <input type="number" id="precio" step="0.01" placeholder="Ej: 25000" required />
-          </div>
-
-          <div class="campo">
-            <label for="stock">Stock (cantidad):</label>
-            <input type="number" id="stock" placeholder="Ej: 10" required />
-          </div>
-
-          <div class="acciones-form">
-            <button type="submit" id="btnGuardar" class="btn btn-guardar">Guardar Producto</button>
-            <button type="button" id="btnCancelar" class="btn btn-cancelar" style="display: none;">Cancelar</button>
-          </div>
-        </form>
-      </section>
-
-      <!-- SECCIÓN 2: Lista de Productos -->
-      <section class="tarjeta" id="productos">
-        <h2>Lista de Productos</h2>
-        <div id="listaProductos" class="lista-productos">
-          <!-- Los productos se cargan desde app.js -->
         </div>
-      </section>
-    </div>
+
+        <!-- Ilustración: monitor -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="brillo"></div>
+          <svg viewBox="0 0 420 340" class="monitor" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="pantalla" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#191338" />
+                <stop offset="1" stop-color="#09213a" />
+              </linearGradient>
+              <linearGradient id="linea" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#e879f9" />
+                <stop offset="0.5" stop-color="#818cf8" />
+                <stop offset="1" stop-color="#22d3ee" />
+              </linearGradient>
+            </defs>
+            <rect x="30" y="20" width="360" height="226" rx="16" fill="#0d1222" stroke="url(#linea)" stroke-width="2" />
+            <rect x="44" y="34" width="332" height="198" rx="8" fill="url(#pantalla)" />
+            <!-- gráfico de rendimiento -->
+            <polyline points="60,196 115,164 165,176 220,118 275,138 325,84 360,96" fill="none" stroke="url(#linea)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="60" y="52" width="105" height="10" rx="5" fill="#ffffff" opacity="0.25" />
+            <rect x="60" y="72" width="155" height="8" rx="4" fill="#ffffff" opacity="0.12" />
+            <circle cx="345" cy="64" r="10" fill="#22d3ee" opacity="0.9" />
+            <!-- base -->
+            <path d="M190 246 h40 l10 44 h-60 z" fill="#151b30" />
+            <rect x="140" y="290" width="140" height="10" rx="5" fill="#1e2746" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categorías -->
+    <section class="contenedor seccion">
+      <div class="seccion-encabezado">
+        <span class="seccion-mini">Catálogo destacado</span>
+        <h2>Categorías principales</h2>
+      </div>
+
+      <div class="categorias">
+        <article class="categoria">
+          <div class="icono">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="6" width="12" height="12" rx="2" />
+              <rect x="9.5" y="9.5" width="5" height="5" rx="1" />
+              <path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" />
+            </svg>
+          </div>
+          <h3>Hardware y upgrades</h3>
+          <p>Procesadores, memorias, placas y mejoras clave para darle nueva vida a tu PC.</p>
+        </article>
+
+        <article class="categoria">
+          <div class="icono">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="6" width="20" height="12" rx="2" />
+              <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10" />
+            </svg>
+          </div>
+          <h3>Periféricos ergonómicos</h3>
+          <p>Teclados, ratones y accesorios pensados para cuidar tus muñecas todo el día.</p>
+        </article>
+
+        <article class="categoria">
+          <div class="icono">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <path d="M3 14h18M7 17h.01M11 17h4" />
+            </svg>
+          </div>
+          <h3>Almacenamiento rápido</h3>
+          <p>SSDs y unidades externas de alta velocidad para arranques y cargas inmediatas.</p>
+        </article>
+
+        <article class="categoria">
+          <div class="icono">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <path d="M8 21h8M12 17v4" />
+            </svg>
+          </div>
+          <h3>Monitores HD y gaming</h3>
+          <p>Paneles nítidos con buena respuesta cromática y fluidez visual sin cortes.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Para quién -->
+    <section class="contenedor seccion">
+      <div class="usos">
+        <div class="uso">
+          <strong>Trabajo y desarrollo</strong>
+          <span>Flujos ágiles y multitarea estable</span>
+        </div>
+        <div class="uso">
+          <strong>Estudio</strong>
+          <span>Herramientas confiables día a día</span>
+        </div>
+        <div class="uso">
+          <strong>Gaming competitivo</strong>
+          <span>Respuesta rápida y precisión total</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Llamado a la acción -->
+    <section class="contenedor seccion">
+      <div class="cta">
+        <h2>Arma tu próximo setup</h2>
+        <p>Consulta precios actualizados, disponibilidad real y especificaciones de cada producto.</p>
+        <a href="producto.html" class="btn-hero btn-hero-principal">Ir a productos</a>
+      </div>
+    </section>
   </main>
 
   <!-- ===== PIE DE PÁGINA (FOOTER) ===== -->
   <footer class="footer">
     <div class="contenedor footer-contenido">
-      <p>&copy; 2026 Mi Tienda — Proyecto Formativo con Node.js, Express y MySQL.</p>
+      <p>&copy; 2026 TechPulse — Aplicación web con Node.js, Express y MySQL.</p>
     </div>
   </footer>
 

@@ -1,334 +1,333 @@
-/* =========================================================
-   estilos.css — Estilos para Mi Tienda
-   ========================================================= */
+/* ===== VARIABLES Y RESET ===== */
+:root {
+  --bg-principal: #070b14;
+  --bg-superficie: #0e1526;
+  --bg-tarjeta: rgba(17, 25, 46, 0.78);
+  --bg-input: rgba(7, 11, 20, 0.75);
+  --borde-sutil: rgba(148, 163, 184, 0.16);
+  --borde-acento: rgba(34, 211, 238, 0.45);
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  --texto-principal: #f1f5f9;
+  --texto-secundario: #94a3b8;
+  --texto-tenue: #64748b;
+
+  --cian: #22d3ee;
+  --magenta: #d946ef;
+  --violeta: #818cf8;
+  --degradado: linear-gradient(135deg, #d946ef 0%, #818cf8 50%, #22d3ee 100%);
+
+  --radio-sm: 10px;
+  --radio-md: 16px;
+  --radio-lg: 24px;
+  --transicion: 0.25s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-    font-family: 'Poppins', Arial, sans-serif;
-    background-color: #1e293b;
-    color: #f1f5f9;
-    line-height: 1.6;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+  font-family: "Poppins", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-principal);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(217, 70, 239, 0.12), transparent 36%),
+    radial-gradient(circle at 88% 18%, rgba(34, 211, 238, 0.12), transparent 38%);
+  color: var(--texto-principal);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
 .contenedor {
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 20px;
+  width: min(1160px, 92%);
+  margin-inline: auto;
 }
 
-/* --- Barra de Navegación (Navbar) --- */
+/* ===== NAVBAR ===== */
 .navbar {
-    background-color: #525050;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    position: sticky;
-    top: 0;
-    z-index: 10;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(14px);
+  background-color: rgba(7, 11, 20, 0.82);
+  border-bottom: 1px solid var(--borde-sutil);
 }
 
 .nav-contenido {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+  gap: 1rem;
 }
 
 .logo {
-    font-size: 1.3rem;
-    font-weight: 700;
-    text-decoration: none;
-    color: #c6d5ed;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .logo strong {
-    color: #80d9ed;
+  background: var(--degradado);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 700;
 }
 
 .nav-links {
-    display: flex;
-    gap: 20px;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
 }
 
 .nav-links a {
-    text-decoration: none;
-    color: #50b4df;
-    font-weight: 500;
-    transition: color 0.2s;
+  padding: 0.48rem 0.9rem;
+  border-radius: var(--radio-sm);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--texto-secundario);
+  transition: var(--transicion);
 }
 
-.nav-links a:hover {
-    color: #2563eb;
+.nav-links a:hover,
+.nav-links a[href="contacto.html"] {
+  color: var(--texto-principal);
+  background-color: rgba(34, 211, 238, 0.12);
+  border: 1px solid rgba(34, 211, 238, 0.28);
 }
 
-/* --- Contenido Principal --- */
-main {
-    flex: 1;
-    padding: 40px 20px;
+/* ===== CONTENIDO PRINCIPAL ===== */
+main.contenedor {
+  flex: 1;
+  padding-block: 3rem 4rem;
 }
 
 .encabezado-principal {
-    text-align: center;
-    margin-bottom: 35px;
+  text-align: center;
+  margin-bottom: 2.25rem;
 }
 
 .encabezado-principal h1 {
-    font-size: 2rem;
-    color: #8bcadf;
+  font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: var(--degradado);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
 }
 
-.encabezado-principal p {
-    color: #64748b;
-    font-size: 1rem;
-}
-
-/* --- Layout del Panel (Formulario + Lista) --- */
+/* ===== CONTENEDOR DEL FORMULARIO (CENTRADO Y PROPORCIONAL) ===== */
 .panel-tienda {
-    display: grid;
-    grid-template-columns: 360px 1fr;
-    gap: 25px;
-    align-items: start;
-    margin-bottom: 35px;
+  max-width: 680px;
+  margin: 0 auto 2.5rem auto;
 }
 
-/* Tarjeta contenedora blanca */
 .tarjeta {
-    background-color: #525050;
-    border-radius: 12px;
-    padding: 25px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  background: var(--bg-tarjeta);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--borde-sutil);
+  border-radius: var(--radio-md);
+  padding: 1.85rem;
+  box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.7);
 }
 
 .tarjeta h2 {
-    font-size: 1.25rem;
-    color: #8bcadf;
-    margin-bottom: 18px;
-    border-bottom: 2px solid #e2e8f0;
-    padding-bottom: 8px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--texto-principal);
+  margin-bottom: 1.35rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--borde-sutil);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-/* --- Formulario --- */
+.tarjeta h2::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cian);
+  box-shadow: 0 0 8px var(--cian);
+}
+
+/* ===== FORMULARIO ===== */
 form {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
 }
 
 .campo {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
 }
 
 label {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: #c6d5ed;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--texto-secundario);
 }
 
 input,
 textarea {
-    font-family: inherit;
-    font-size: 0.95rem;
-    padding: 10px 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
+  font-family: inherit;
+  font-size: 0.94rem;
+  color: var(--texto-principal);
+  background-color: var(--bg-input);
+  padding: 0.75rem 0.95rem;
+  border: 1px solid var(--borde-sutil);
+  border-radius: var(--radio-sm);
+  outline: none;
+  resize: vertical;
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--texto-tenue);
 }
 
 input:focus,
 textarea:focus {
-    border-color: #8bcadf;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-}
-
-/* Botones */
-.btn {
-    padding: 12px;
-    font-family: inherit;
-    font-size: 0.95rem;
-    font-weight: 600;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background-color 0.2s, transform 0.1s;
-}
-
-.btn:active {
-    transform: scale(0.98);
+  border-color: var(--cian);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14);
 }
 
 .acciones-form {
-    display: flex;
-    gap: 10px;
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.btn {
+  padding: 0.82rem 1.4rem;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radio-sm);
+  cursor: pointer;
+  transition: transform var(--transicion), box-shadow var(--transicion);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
 }
 
 .btn-guardar {
-    flex: 1;
-    background-color: #8bcadf;
-    color: #ffffff;
+  width: 100%;
+  background: var(--degradado);
+  color: #060913;
+  box-shadow: 0 10px 24px -8px rgba(34, 211, 238, 0.45);
 }
 
 .btn-guardar:hover {
-    background-color: #7ba6b4;
+  box-shadow: 0 14px 28px -6px rgba(217, 70, 239, 0.5);
 }
 
-.btn-cancelar {
-    background-color: #e2e8f0;
-    color: #475569;
+/* ===== LISTA DE MENSAJES ===== */
+.lista-Mensajes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.15rem;
+  color: var(--texto-secundario);
+  font-size: 0.92rem;
 }
 
-.btn-cancelar:hover {
-    background-color: #cbd5e1;
-}
-
-.btn-contacto {
-    background-color: #0f172a;
-    color: #ffffff;
-    align-self: flex-start;
-    padding: 10px 24px;
-}
-
-.btn-contacto:hover {
-    background-color: #334155;
-}
-
-/* --- Tarjetas de Producto --- */
-.lista-productos {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 15px;
-}
-
+/* Estilo para cada tarjeta de mensaje renderizada desde app.js */
+.lista-Mensajes > div,
+.mensaje-item,
 .producto {
-    background-color: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 12px;
+  background: linear-gradient(150deg, rgba(22, 33, 60, 0.85), rgba(10, 15, 30, 0.92));
+  border: 1px solid var(--borde-sutil);
+  border-left: 3px solid var(--violeta);
+  border-radius: var(--radio-md);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+  transition: transform var(--transicion), border-color var(--transicion);
 }
 
-.producto h3 {
-    font-size: 1.05rem;
-    color: #0f172a;
+.lista-Mensajes > div:hover,
+.mensaje-item:hover,
+.producto:hover {
+  transform: translateY(-3px);
+  border-color: var(--borde-acento);
 }
 
-.producto p {
-    font-size: 0.9rem;
-    color: #64748b;
+.lista-Mensajes h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--texto-principal);
 }
 
-.producto-precio {
-    font-weight: 700;
-    color: #2563eb;
-    font-size: 1.1rem !important;
-}
-
-.acciones {
-    display: flex;
-    gap: 8px;
-}
-
-.acciones button {
-    flex: 1;
-    padding: 8px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: background-color 0.2s;
-}
-
-.btn-editar {
-    background-color: #e2e8f0;
-    color: #334155;
-}
-
-.btn-editar:hover {
-    background-color: #cbd5e1;
-}
-
-.btn-eliminar {
-    background-color: #fee2e2;
-    color: #dc2626;
-}
-
-.btn-eliminar:hover {
-    background-color: #fca5a5;
-}
-
-/* --- Sección Contacto --- */
-.seccion-contacto {
-    margin-top: 10px;
-}
-
-.subtitulo-contacto {
-    color: #64748b;
-    font-size: 0.9rem;
-    margin-bottom: 15px;
-}
-
-.fila-contacto {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-}
-
-/* --- Pie de Página (Footer) --- */
-.footer {
-    background-color: #0f172a;
-    color: #94a3b8;
-    padding: 20px 0;
-    margin-top: auto;
-    text-align: center;
-    font-size: 0.9rem;
-}
-
-/* --- Responsive --- */
-@media (max-width: 768px) {
-    .panel-tienda {
-        grid-template-columns: 1fr;
-    }
-
-    .fila-contacto {
-        grid-template-columns: 1fr;
-    }
-
-    .nav-links {
-        display: none;
-    }
+.lista-Mensajes p {
+  font-size: 0.88rem;
+  color: var(--texto-secundario);
 }
 
 /* Botón eliminar mensaje */
 .btn-eliminar {
-    background-color: #e74c3c;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 8px 14px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.3s, transform 0.2s;
+  align-self: flex-start;
+  margin-top: 0.4rem;
+  background-color: rgba(244, 63, 94, 0.12);
+  color: #fb7185;
+  border: 1px solid rgba(244, 63, 94, 0.3);
+  border-radius: 8px;
+  padding: 0.48rem 0.95rem;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transicion);
 }
 
 .btn-eliminar:hover {
-    background-color: #c0392b;
-    transform: scale(1.05);
+  background-color: rgba(244, 63, 94, 0.24);
+  color: #ffe4e6;
 }
 
-.btn-eliminar:active {
-    transform: scale(0.97);
+/* ===== FOOTER ===== */
+.footer {
+  border-top: 1px solid var(--borde-sutil);
+  background-color: var(--bg-superficie);
+  padding-block: 1.5rem;
+  margin-top: auto;
+}
+
+.footer-contenido {
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--texto-tenue);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 560px) {
+  .nav-contenido {
+    flex-direction: column;
+    padding-block: 0.8rem;
+  }
 }
