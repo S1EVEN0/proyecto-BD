@@ -21,7 +21,7 @@
                 <a href="index.html">Inicio</a>
                 <a href="productos.html">Productos</a>
                 <a href="resenas.html">Reseñas</a>
-                <a href="contacto.html">Contacto</a>    
+                <a href="contacto.html" class="activo">Contacto</a>    
             </nav>
         </div>
     </header>
@@ -39,18 +39,23 @@
                     <input type="hidden" id="mensajeId" value="" />
 
                     <div class="campo">
-                        <label for="nombre">Nombre Completo:</label>
-                        <input type="text" id="nombre" placeholder="Ej: Juan Rodriguez" required />
+                        <label for="contactoNombre">Nombre Completo:</label>
+                        <input type="text" id="contactoNombre" placeholder="Ej: Juan Rodriguez" required />
                     </div>
 
                     <div class="campo">
-                        <label for="correo">Correo:</label>
-                        <input type="email" id="correo" placeholder="Ej: el@correo.com" required />
+                        <label for="contactoEmail">Correo:</label>
+                        <input type="email" id="contactoEmail" placeholder="Ej: el@correo.com" required />
                     </div>
 
                     <div class="campo">
-                        <label for="mensaje">Mensaje:</label>
-                        <textarea id="mensaje" rows="4" placeholder="Ej: Necesito de su ayuda ya que ..." required></textarea>
+                        <label for="contactoAsunto">Asunto:</label>
+                        <input type="text" id="contactoAsunto" placeholder="Ej: Consulta sobre producto" required />
+                    </div>
+
+                    <div class="campo">
+                        <label for="contactoMensaje">Mensaje:</label>
+                        <textarea id="contactoMensaje" rows="4" placeholder="Ej: Necesito de su ayuda ya que ..." required></textarea>
                     </div>
 
                     <div class="acciones-form">

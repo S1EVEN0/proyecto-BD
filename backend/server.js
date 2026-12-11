@@ -124,8 +124,9 @@ app.delete("/productos/:id", (req, res) => {
 });
 
 // RUTAS DE CONTACTOS
-app.get("/contactos", (req, res) => {
-  const sql = "SELECT * FROM contactos";
+// 1. Obtener todos los mensajes (READ)
+app.get("/contacto", (req, res) => {
+  const sql = "SELECT * FROM contactos ORDER BY id DESC";
 
   conexion.query(sql, (error, resultados) => {
     if (error) {
@@ -138,12 +139,13 @@ app.get("/contactos", (req, res) => {
   });
 });
 
-app.post("/contactos", (req, res) => {
-  const { nombre, correo, mensaje } = req.body;
+// 2. Crear un nuevo mensaje (CREATE)
+app.post("/contacto", (req, res) => {
+  const { nombre, email, asunto, mensaje } = req.body;
 
   const sql =
-    "INSERT INTO contactos (nombre, correo, mensaje) VALUES (?, ?, ?)";
-  const valores = [nombre, correo, mensaje];
+    "INSERT INTO contactos (nombre, email, asunto, mensaje) VALUES (?, ?, ?, ?)";
+  const valores = [nombre, email, asunto, mensaje];
 
   conexion.query(sql, valores, (error, resultado) => {
     if (error) {
@@ -158,7 +160,8 @@ app.post("/contactos", (req, res) => {
   });
 });
 
-app.delete("/contactos/:id", (req, res) => {
+// 3. Eliminar un mensaje (DELETE)
+app.delete("/contacto/:id", (req, res) => {
   const id = req.params.id;
   const sql = "DELETE FROM contactos WHERE id = ?";
 
