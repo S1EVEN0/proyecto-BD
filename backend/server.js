@@ -123,14 +123,24 @@ app.delete("/productos/:id", (req, res) => {
   });
 });
 
-// RUTAS DE CONTACTOS
+// RUTAS DE CONTACTOS (TABLA `mensaje`)
 // 1. Obtener todos los mensajes (READ)
 app.get("/contacto", (req, res) => {
-  const sql = "SELECT * FROM contactos ORDER BY id DESC";
+  const sql = `
+    SELECT
+      id,
+      nombre_completo AS nombre,
+      correo AS email,
+      asunto,
+      mensaje,
+      fecha_mensaje AS fecha_registro
+    FROM mensaje
+    ORDER BY id DESC
+  `;
 
   conexion.query(sql, (error, resultados) => {
     if (error) {
-      console.error("Error al consultar contactos:", error);
+      console.error("Error al consultar mensajes:", error);
       return res
         .status(500)
         .json({ mensaje: "Error al consultar los mensajes" });
@@ -144,12 +154,12 @@ app.post("/contacto", (req, res) => {
   const { nombre, email, asunto, mensaje } = req.body;
 
   const sql =
-    "INSERT INTO contactos (nombre, email, asunto, mensaje) VALUES (?, ?, ?, ?)";
+    "INSERT INTO mensaje (nombre_completo, correo, asunto, mensaje) VALUES (?, ?, ?, ?)";
   const valores = [nombre, email, asunto, mensaje];
 
   conexion.query(sql, valores, (error, resultado) => {
     if (error) {
-      console.error("Error al insertar contacto:", error);
+      console.error("Error al insertar mensaje:", error);
       return res.status(500).json({ mensaje: "Error al enviar el mensaje" });
     }
 
@@ -163,11 +173,11 @@ app.post("/contacto", (req, res) => {
 // 3. Eliminar un mensaje (DELETE)
 app.delete("/contacto/:id", (req, res) => {
   const id = req.params.id;
-  const sql = "DELETE FROM contactos WHERE id = ?";
+  const sql = "DELETE FROM mensaje WHERE id = ?";
 
   conexion.query(sql, [id], (error) => {
     if (error) {
-      console.error("Error al eliminar contacto:", error);
+      console.error("Error al eliminar mensaje:", error);
       return res.status(500).json({ mensaje: "Error al eliminar el mensaje" });
     }
     res.json({ mensaje: "Mensaje eliminado correctamente" });
