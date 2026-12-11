@@ -1,10 +1,6 @@
 require("dotenv").config();
 const mongoose = require("mongoose");
 
-// 1. Configuracion de la conexion a MongoDB(Local en Compass)
-// En desarrollo local (Mongo Compas) usa 127.0.0.1:27017
-// En produccion Mongo Atlas con Render toma las variables de entorno MONGO_URI del .env
-
 const MONGO_URI =
   process.env.MONGO_URI || "mongodb://127.0.0.1:27017/tienda_nosql";
 
@@ -17,8 +13,6 @@ mongoose
   .catch((error) => {
     console.error("Error al conectar con MongoDB", error.message);
   });
-
-// 2. Definir el esquema y modelos NoSQL (COLECCION: "reseñas")
 
 const resenaSchema = new mongoose.Schema({
   producto: {
@@ -56,7 +50,6 @@ const resenaSchema = new mongoose.Schema({
   },
 });
 
-// Creamos el modelo "Resena" que apuntara a la colección "resenas" en MongoDB
 const Resena = mongoose.model("Resena", resenaSchema, "resena");
 
 module.exports = Resena;

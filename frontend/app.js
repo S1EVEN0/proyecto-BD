@@ -364,8 +364,8 @@ const resenaProductoInput = document.getElementById("resenaProducto");
 const resenaClienteInput = document.getElementById("resenaCliente");
 const resenaCalificacionInput = document.getElementById("resenaCalificacion");
 const resenaEtiquetasInput = document.getElementById("resenaEtiquetas");
-const resenaProsInput = document.getElementById("resenaPros");
-const resenaContrasInput = document.getElementById("resenaContras");
+const resenaProsInput = document.getElementById("resenasPros") || document.getElementById("resenaPros");
+const resenaContrasInput = document.getElementById("resenasContras") || document.getElementById("resenaContras");
 const resenaComentarioInput = document.getElementById("resenaComentario");
 const btnGuardarResena = document.getElementById("btnGuardarResena");
 const btnCancelarResena = document.getElementById("btnCancelarResena");
@@ -459,29 +459,31 @@ function cargarResenaEnFormulario(id) {
   const resena = resenasMemoria.find((r) => r._id === id);
   if (!resena) return;
 
-  resenaIdInput.value = resena._id;
-  resenaProductoInput.value = resena.producto;
-  resenaClienteInput.value = resena.cliente;
-  resenaCalificacionInput.value = resena.calificacion;
-  resenaEtiquetasInput.value = Array.isArray(resena.etiquetas) ? resena.etiquetas.join(", ") : "";
-  resenaProsInput.value = resena.detalles?.pros || "";
-  resenaContrasInput.value = resena.detalles?.contras || "";
-  resenaComentarioInput.value = resena.comentario;
+  if (resenaIdInput) resenaIdInput.value = resena._id;
+  if (resenaProductoInput) resenaProductoInput.value = resena.producto || "";
+  if (resenaClienteInput) resenaClienteInput.value = resena.cliente || "";
+  if (resenaCalificacionInput) resenaCalificacionInput.value = resena.calificacion || 5;
+  if (resenaEtiquetasInput) {
+    resenaEtiquetasInput.value = Array.isArray(resena.etiquetas) ? resena.etiquetas.join(", ") : "";
+  }
+  if (resenaProsInput) resenaProsInput.value = resena.detalles?.pros || "";
+  if (resenaContrasInput) resenaContrasInput.value = resena.detalles?.contras || "";
+  if (resenaComentarioInput) resenaComentarioInput.value = resena.comentario || "";
 
-  tituloFormularioResena.textContent = "Editar Reseña";
-  btnGuardarResena.textContent = "Actualizar Reseña";
-  btnCancelarResena.style.display = "block";
-  resenaProductoInput.focus();
+  if (tituloFormularioResena) tituloFormularioResena.textContent = "Editar Reseña";
+  if (btnGuardarResena) btnGuardarResena.textContent = "Actualizar Reseña";
+  if (btnCancelarResena) btnCancelarResena.style.display = "block";
+  if (resenaProductoInput) resenaProductoInput.focus();
 }
 
 // Cancelar edición de reseña y limpiar el formulario
 function cancelarEdicionResena() {
   if (!formularioResena) return;
   formularioResena.reset();
-  resenaIdInput.value = "";
-  tituloFormularioResena.textContent = "Registrar Reseña";
-  btnGuardarResena.textContent = "Guardar Reseña";
-  btnCancelarResena.style.display = "none";
+  if (resenaIdInput) resenaIdInput.value = "";
+  if (tituloFormularioResena) tituloFormularioResena.textContent = "Registrar Reseña";
+  if (btnGuardarResena) btnGuardarResena.textContent = "Guardar Reseña";
+  if (btnCancelarResena) btnCancelarResena.style.display = "none";
 }
 
 if (btnCancelarResena) {
@@ -493,20 +495,20 @@ if (formularioResena) {
   formularioResena.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    const id = resenaIdInput.value;
-    const producto = resenaProductoInput.value.trim();
-    const cliente = resenaClienteInput.value.trim();
-    const calificacion = Number(resenaCalificacionInput.value);
-    const comentario = resenaComentarioInput.value.trim();
+    const id = resenaIdInput?.value || "";
+    const producto = (resenaProductoInput?.value || "").trim();
+    const cliente = (resenaClienteInput?.value || "").trim();
+    const calificacion = Number(resenaCalificacionInput?.value || 5);
+    const comentario = (resenaComentarioInput?.value || "").trim();
 
-    const etiquetas = resenaEtiquetasInput.value
+    const etiquetas = (resenaEtiquetasInput?.value || "")
       .split(",")
       .map((tag) => tag.trim())
       .filter((tag) => tag !== "");
 
     const detalles = {
-      pros: resenaProsInput.value.trim(),
-      contras: resenaContrasInput.value.trim(),
+      pros: (resenaProsInput?.value || "").trim(),
+      contras: (resenaContrasInput?.value || "").trim(),
     };
 
     const datosResena = {
