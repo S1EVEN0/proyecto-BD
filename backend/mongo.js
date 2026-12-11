@@ -1,4 +1,4 @@
-require("dotenv").config;
+require("dotenv").config();
 const mongoose = require("mongoose");
 
 // 1. Configuracion de la conexion a MongoDB(Local en Compass)
